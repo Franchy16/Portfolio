@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07060c;
+      --card: rgba(18, 16, 28, 0.9);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f4f2f8;
+      --muted: rgba(244, 242, 248, 0.62);
+      --accent: #a78bfa;
+      --accent2: #22d3ee;
+      --sans: "Syne", system-ui, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+    }
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f2f0f7;
+      --card: #ffffff;
+      --border: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --muted: rgba(15, 23, 42, 0.62);
+      --accent: #7c3aed;
+      --accent2: #0891b2;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-weight: 500;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a {
+      color: var(--accent2);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem clamp(1rem, 3vw, 2rem);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .toolbar a.back {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .toolbar a.back:hover {
+      color: var(--text);
+    }
+    .spacer {
+      flex: 1;
+    }
+    .lang-switch {
+      display: flex;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 0.7rem;
+      padding: 0.35rem 0.6rem;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-btn.is-active {
+      background: rgba(167, 139, 250, 0.22);
+      color: var(--text);
+    }
+    [data-theme="light"] .lang-btn.is-active {
+      background: rgba(124, 58, 237, 0.15);
+    }
+    .btn {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .theme-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .theme-icon {
+      display: none;
+      line-height: 0;
+    }
+    [data-theme="dark"] .theme-icon-sun {
+      display: block;
+    }
+    [data-theme="light"] .theme-icon-moon {
+      display: block;
+    }
+    .sheet {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: clamp(1.5rem, 4vw, 3rem);
+    }
+    .cv-head {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .cv-name {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-style: italic;
+      font-weight: 400;
+      margin: 0 0 0.25rem;
+      background: linear-gradient(135deg, #c4b5fd, #67e8f9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    [data-theme="light"] .cv-name {
+      background: linear-gradient(135deg, #7c3aed, #0891b2);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .cv-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .cv-contact {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .cv-contact span {
+      display: inline-block;
+      margin-right: 1rem;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-style: italic;
+      font-weight: 400;
+      margin: 2rem 0 0.75rem;
+    }
+    .block {
+      margin-bottom: 1.25rem;
+    }
+    .block h3 {
+      margin: 0 0 0.25rem;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+    .meta {
+      font-size: 0.85rem;
+      color: var(--accent2);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+    .block p,
+    .block ul {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .block ul {
+      padding-left: 1.2rem;
+    }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .skills span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .hint {
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    @media print {
+      .toolbar,
+      .hint {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        color: #111;
+      }
+      .cv-name {
+        -webkit-text-fill-color: #1e1b4b;
+        background: none;
+      }
+      a {
+        color: #111;
+        text-decoration: none;
+      }
+      .sheet {
+        max-width: none;
+        padding: 0;
+      }
+      .block p,
+      .block ul,
+      .meta,
+      .cv-title,
+      .cv-contact {
+        color: #333;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <a class="back" href="index.html" data-i18n="back">← Về portfolio</a>
+    <div class="spacer"></div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" id="cvLangVi" data-lang="vi">VI</button>
+      <button type="button" class="lang-btn" id="cvLangEn" data-lang="en">EN</button>
+    </div>
+    <button type="button" class="btn theme-btn" id="cvThemeBtn" aria-label="Theme">
+      <span class="theme-icon theme-icon-moon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </span>
+      <span class="theme-icon theme-icon-sun" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </span>
+    </button>
+    <button type="button" class="btn" id="cvPrintBtn" data-i18n="print_btn">In / Lưu PDF</button>
+  </div>
+
+  <div class="sheet">
+    <header class="cv-head">
+      <h1 class="cv-name">Tên của bạn</h1>
+      <p class="cv-title" data-i18n="role">Full-stack developer</p>
+      <div class="cv-contact">
+        <span data-i18n="loc">Việt Nam</span>
+        <span>you@example.com</span>
+        <span>+84 · · ·</span>
+      </div>
+    </header>
+
+    <section>
+      <h2 data-i18n="sec_summary">Tóm tắt</h2>
+      <div class="block">
+        <p data-i18n="summary_p">
+          Developer tập trung vào sản phẩm web hiện đại, hiệu năng và trải nghiệm người dùng. Thích làm việc nhóm rõ ràng, tài liệu hóa và ship đều đặn.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-i18n="sec_exp">Kinh nghiệm</h2>
+      <div class="block">
+        <div class="meta" data-i18n="exp1_meta">2023 — nay · Công ty / freelance</div>
+        <h3 data-i18n="exp1_title">Full-stack developer</h3>
+        <ul>
+          <li data-i18n="exp1_a">Xây dựng và duy trì ứng dụng web với React và Node.</li>
+          <li data-i18n="exp1_b">Phối hợp thiết kế, tối ưu hiệu năng và triển khai CI/CD.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <div class="meta" data-i18n="exp2_meta">2021 — 2023 · Tổ chức mẫu</div>
+        <h3 data-i18n="exp2_title">Developer</h3>
+        <ul>
+          <li data-i18n="exp2_a">Tham gia API nội bộ, review code và viết test.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-i18n="sec_edu">Học vấn</h2>
+      <div class="block">
+        <div class="meta" data-i18n="edu_meta">2017 — 2021</div>
+        <h3 data-i18n="edu_title">Cử nhân — Công nghệ thông tin</h3>
+        <p data-i18n="edu_p">Trường đại học của bạn — chuyên ngành phù hợp.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-i18n="sec_skills">Kỹ năng</h2>
+      <div class="skills" id="cvSkills"></div>
+    </section>
+
+    <p class="hint no-print" data-i18n="hint">
+      Mẹo: trong hộp thoại in, chọn « Lưu thành PDF » để tải xuống.
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      var CV = {
+        vi: {
+          back: "← Về portfolio",
+          print_btn: "In / Lưu PDF",
+          role: "Full-stack developer",
+          loc: "Việt Nam",
+          sec_summary: "Tóm tắt",
+          summary_p:
+            "Developer tập trung vào sản phẩm web hiện đại, hiệu năng và trải nghiệm người dùng. Thích làm việc nhóm rõ ràng, tài liệu hóa và ship đều đặn.",
+          sec_exp: "Kinh nghiệm",
+          exp1_meta: "2023 — nay · Công ty / freelance",
+          exp1_title: "Full-stack developer",
+          exp1_a: "Xây dựng và duy trì ứng dụng web với React và Node.",
+          exp1_b: "Phối hợp thiết kế, tối ưu hiệu năng và triển khai CI/CD.",
+          exp2_meta: "2021 — 2023 · Tổ chức mẫu",
+          exp2_title: "Developer",
+          exp2_a: "Tham gia API nội bộ, review code và viết test.",
+          sec_edu: "Học vấn",
+          edu_meta: "2017 — 2021",
+          edu_title: "Cử nhân — Công nghệ thông tin",
+          edu_p: "Trường đại học của bạn — chuyên ngành phù hợp.",
+          sec_skills: "Kỹ năng",
+          hint: 'Mẹo: trong hộp thoại in, chọn « Lưu thành PDF » để tải xuống.',
+        },
+        en: {
+          back: "← Back to portfolio",
+          print_btn: "Print / Save PDF",
+          role: "Full-stack developer",
+          loc: "Vietnam",
+          sec_summary: "Summary",
+          summary_p:
+            "Developer focused on modern web products, performance, and UX. I like clear teamwork, documentation, and steady shipping.",
+          sec_exp: "Experience",
+          exp1_meta: "2023 — present · Company / freelance",
+          exp1_title: "Full-stack developer",
+          exp1_a: "Built and maintained web apps with React and Node.",
+          exp1_b: "Collaborated on design, performance, and CI/CD.",
+          exp2_meta: "2021 — 2023 · Sample organization",
+          exp2_title: "Developer",
+          exp2_a: "Internal APIs, code review, and tests.",
+          sec_edu: "Education",
+          edu_meta: "2017 — 2021",
+          edu_title: "BSc — Computer Science",
+          edu_p: "Your university — relevant focus.",
+          sec_skills: "Skills",
+          hint: 'Tip: in the print dialog, choose « Save as PDF » to download.',
+        },
+      };
+
+      var skills = [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Node.js",
+        "CSS",
+        "Git",
+        "REST",
+      ];
+
+      var STORAGE_THEME = "portfolio-theme";
+      var STORAGE_LANG = "portfolio-lang";
+
+      function applyLang(lang) {
+        var dict = CV[lang];
+        if (!dict) return;
+        document.documentElement.setAttribute("lang", lang === "vi" ? "vi" : "en");
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var k = el.getAttribute("data-i18n");
+          if (dict[k]) el.textContent = dict[k];
+        });
+        localStorage.setItem(STORAGE_LANG, lang);
+        document.getElementById("cvLangVi").classList.toggle("is-active", lang === "vi");
+        document.getElementById("cvLangEn").classList.toggle("is-active", lang === "en");
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem(STORAGE_THEME, theme);
+      }
+
+      var savedTheme = localStorage.getItem(STORAGE_THEME);
+      if (savedTheme === "light" || savedTheme === "dark") {
+        applyTheme(savedTheme);
+      } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
+        applyTheme("light");
+      }
+
+      var savedLang = localStorage.getItem(STORAGE_LANG);
+      applyLang(savedLang === "en" ? "en" : "vi");
+
+      document.getElementById("cvLangVi").addEventListener("click", function () {
+        applyLang("vi");
+      });
+      document.getElementById("cvLangEn").addEventListener("click", function () {
+        applyLang("en");
+      });
+      document.getElementById("cvThemeBtn").addEventListener("click", function () {
+        var t = document.documentElement.getAttribute("data-theme") || "dark";
+        applyTheme(t === "dark" ? "light" : "dark");
+      });
+      document.getElementById("cvPrintBtn").addEventListener("click", function () {
+        window.print();
+      });
+
+      var sk = document.getElementById("cvSkills");
+      skills.forEach(function (s) {
+        var span = document.createElement("span");
+        span.textContent = s;
+        sk.appendChild(span);
+      });
+    })();
+  </script>
+</body>
+</html>

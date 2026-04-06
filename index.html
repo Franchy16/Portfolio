@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio — Developer & Designer" id="metaDesc" />
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="logo" href="#">Portfolio<span class="logo-dot">.</span></a>
+    <nav class="nav" id="nav">
+      <a href="#about" data-i18n="nav_about">Giới thiệu</a>
+      <a href="#skills" data-i18n="nav_skills">Kỹ năng</a>
+      <a href="#projects" data-i18n="nav_projects">Dự án</a>
+      <a href="#blog" data-i18n="nav_blog">Blog</a>
+      <a href="#contact" data-i18n="nav_contact">Liên hệ</a>
+    </nav>
+    <div class="header-tools">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn is-active" id="langVi" data-lang="vi" aria-pressed="true">VI</button>
+        <button type="button" class="lang-btn" id="langEn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle theme" title="Theme">
+        <span class="theme-icon theme-icon-moon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </span>
+        <span class="theme-icon theme-icon-sun" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </span>
+      </button>
+    </div>
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="hero-kicker reveal" data-i18n="hero_kicker">Xin chào, tôi là</p>
+      <h1 class="hero-title reveal reveal-delay-1">
+        <span class="hero-name">Tên của bạn</span>
+        <span class="hero-role" data-i18n="hero_role">Full-stack developer</span>
+      </h1>
+      <p class="hero-desc reveal reveal-delay-2" data-i18n="hero_desc">
+        Thiết kế và xây dựng trải nghiệm web nhanh, rõ ràng và đẹp mắt — từ ý tưởng đến sản phẩm hoàn chỉnh.
+      </p>
+      <div class="hero-actions reveal reveal-delay-3">
+        <a class="btn btn-primary" href="#projects" data-i18n="hero_cta_projects">Xem dự án</a>
+        <a class="btn btn-ghost" href="#contact" data-i18n="hero_cta_contact">Liên hệ</a>
+        <a class="btn btn-ghost" href="cv.html" data-i18n="hero_cv">CV / PDF</a>
+      </div>
+      <div class="hero-scroll reveal reveal-delay-4">
+        <span data-i18n="hero_scroll">Kéo xuống</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="section-inner">
+        <h2 class="section-title reveal" data-i18n="about_title">Giới thiệu</h2>
+        <div class="about-grid">
+          <div class="about-card reveal">
+            <span class="about-num">01</span>
+            <h3 data-i18n="about_1_h">Về tôi</h3>
+            <p data-i18n="about_1_p">
+              Tôi tập trung vào code sạch, hiệu năng và giao diện người dùng tinh tế. Mỗi dự án là cơ hội để học và nâng chất lượng lên một bậc.
+            </p>
+          </div>
+          <div class="about-card reveal reveal-delay-1">
+            <span class="about-num">02</span>
+            <h3 data-i18n="about_2_h">Cách làm việc</h3>
+            <p data-i18n="about_2_p">
+              Làm việc theo sprint ngắn, phản hồi nhanh, tài liệu rõ ràng. Ưu tiên sản phẩm dùng được thật trước khi hoàn thiện từng chi tiết nhỏ.
+            </p>
+          </div>
+          <div class="about-card reveal reveal-delay-2">
+            <span class="about-num">03</span>
+            <h3 data-i18n="about_3_h">Mục tiêu</h3>
+            <p data-i18n="about_3_p">
+              Xây sản phẩm có ý nghĩa: dễ truy cập, bảo trì được lâu dài và mang lại giá trị rõ ràng cho người dùng.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills" id="skills">
+      <div class="section-inner">
+        <h2 class="section-title reveal" data-i18n="skills_title">Kỹ năng</h2>
+        <div class="skills-wrap reveal">
+          <div class="skill-tags" id="skillTags"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects">
+      <div class="section-inner">
+        <h2 class="section-title reveal" data-i18n="projects_title">Dự án nổi bật</h2>
+        <div class="project-list">
+          <article class="project-card reveal">
+            <div class="project-visual" style="--accent: #7c3aed;">
+              <span class="project-badge" data-i18n="badge_web">Web</span>
+            </div>
+            <div class="project-body">
+              <h3 data-i18n="project_1_title">Bảng điều khiển phân tích</h3>
+              <p data-i18n="project_1_desc">Dashboard realtime với biểu đồ và bộ lọc nâng cao cho đội vận hành.</p>
+              <ul class="project-tech">
+                <li>React</li>
+                <li>TypeScript</li>
+                <li>Node</li>
+              </ul>
+              <a href="#" class="project-link" data-i18n="project_link">Chi tiết →</a>
+            </div>
+          </article>
+          <article class="project-card reveal reveal-delay-1">
+            <div class="project-visual" style="--accent: #06b6d4;">
+              <span class="project-badge" data-i18n="badge_app">App</span>
+            </div>
+            <div class="project-body">
+              <h3 data-i18n="project_2_title">Ứng dụng ghi chú đồng bộ</h3>
+              <p data-i18n="project_2_desc">Đồng bộ đa thiết bị, tìm kiếm nhanh và giao diện tối/sáng.</p>
+              <ul class="project-tech">
+                <li>Next.js</li>
+                <li>PostgreSQL</li>
+                <li>Redis</li>
+              </ul>
+              <a href="#" class="project-link" data-i18n="project_link">Chi tiết →</a>
+            </div>
+          </article>
+          <article class="project-card reveal reveal-delay-2">
+            <div class="project-visual" style="--accent: #f59e0b;">
+              <span class="project-badge" data-i18n="badge_api">API</span>
+            </div>
+            <div class="project-body">
+              <h3 data-i18n="project_3_title">Nền tảng tích hợp</h3>
+              <p data-i18n="project_3_desc">REST &amp; webhook, tài liệu OpenAPI và giám sát lỗi tập trung.</p>
+              <ul class="project-tech">
+                <li>Go</li>
+                <li>Docker</li>
+                <li>AWS</li>
+              </ul>
+              <a href="#" class="project-link" data-i18n="project_link">Chi tiết →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section blog" id="blog">
+      <div class="section-inner">
+        <h2 class="section-title reveal" data-i18n="blog_title">Blog</h2>
+        <div class="blog-grid">
+          <article class="blog-card reveal">
+            <time class="blog-meta" datetime="2026-03-12" data-i18n="blog_1_meta">12 tháng 3, 2026</time>
+            <h3 data-i18n="blog_1_title">Tối ưu Core Web Vitals thực tế</h3>
+            <p data-i18n="blog_1_excerpt">Chiến lược đo đạc LCP và giảm layout shift mà không phá vỡ thiết kế hiện có.</p>
+            <a href="#" class="blog-link" data-i18n="blog_read">Đọc thêm →</a>
+          </article>
+          <article class="blog-card reveal reveal-delay-1">
+            <time class="blog-meta" datetime="2026-02-28" data-i18n="blog_2_meta">28 tháng 2, 2026</time>
+            <h3 data-i18n="blog_2_title">API thiết kế cho người mới bắt đầu</h3>
+            <p data-i18n="blog_2_excerpt">Phân trang, idempotency và mã lỗi có ý nghĩa — những điểm thường bị bỏ qua.</p>
+            <a href="#" class="blog-link" data-i18n="blog_read">Đọc thêm →</a>
+          </article>
+          <article class="blog-card reveal reveal-delay-2">
+            <time class="blog-meta" datetime="2026-01-15" data-i18n="blog_3_meta">15 tháng 1, 2026</time>
+            <h3 data-i18n="blog_3_title">Ghi chú sau khi ship sản phẩm đầu tiên</h3>
+            <p data-i18n="blog_3_excerpt">Quy trình review, logging và cách học từ người dùng thật sau go-live.</p>
+            <a href="#" class="blog-link" data-i18n="blog_read">Đọc thêm →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="section-inner contact-inner">
+        <h2 class="section-title reveal" data-i18n="contact_title">Liên hệ</h2>
+        <p class="contact-lead reveal reveal-delay-1" data-i18n="contact_lead">
+          Có ý tưởng hoặc dự án? Hãy gửi một dòng — tôi thường trả lời trong 24–48 giờ.
+        </p>
+        <div class="contact-links reveal reveal-delay-2">
+          <a class="contact-chip" href="mailto:you@example.com">you@example.com</a>
+          <a class="contact-chip" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="contact-chip" href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="contact-chip" href="cv.html" data-i18n="contact_cv">CV (in / PDF)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> — <span data-i18n="footer_line">Được xây với sự tỉ mỉ.</span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
